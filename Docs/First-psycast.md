@@ -1,0 +1,12 @@
+# One order, one hen
+
+Start with [Flock.xml](../Mod/Defs/Flock.xml) open next to [Instinct.cs](../Source/Instinct.cs). Follow just one cast. You can learn the entire payment and targeting contract before touching a renderer.
+
+1. Find `CM_Yard`. A PsycasterPathDef names the tab and two backgrounds. The three VEF AbilityDefs opt into the path through AbilityExtension_Psycast. Level determines the row. Order breaks ties. Explicit prerequisites are what make the two branches independent. Test that a locked node costs zero points.
+2. Follow `CM_Boom` to Boom. The def permits a location and requires sight. The validator also checks free ground on the first use. The second mark is a preference for the hens, so a pawn on that cell is fine. Validation can happen many times just by moving a pointer. Keep it free of side effects.
+3. VEF creates a job. Record the purpose of the order before the warm-up, then check occupancy, map and destination again at commitment. Call the inherited Cast exactly once for a valid activation. The second activation has its own cost. Never manually subtract focus as well. Look at the caster's actual entropy and focus, with regeneration running, before judging the numbers.
+4. Generate a pawn from the custom kind, initialise it with its owner and seed, and spawn it. SpawnSetup registers it with this map. DeSpawn removes it. Its main think tree supplies CM_Scratch. The job's pre-tick action brings the decision clock to life. It runs even with the camera elsewhere.
+5. A charge travels using the game's pather. Look for a visible, reachable hostile, check contact again after winding up, then take a snapshot of eligible targets before applying damage. A pawn can leave the collection as a result of taking that damage. A golden hop in the picture grants no permission to cross a wall.
+6. Follow the same bird into Pose.cs. Observe the dual clocks for manifestation and the later signal from the caster. Hide the psychic layer in a private test. If the movement still explains the bird's decision you have something worth illuminating.
+
+For a small exercise in a fresh project, make a location cast whose only action is to play a sound at an unoccupied cell. Verify costs, a forbidden destination, cooldown, two pawns, both purchase orders and reloading. Replace that one action with a creature only when all those checks are understood. Use a unique package ID, assembly, shader filenames, def prefix and texture paths.

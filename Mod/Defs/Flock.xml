@@ -1,0 +1,130 @@
+<Defs>
+  <VanillaPsycastsExpanded.PsycasterPathDef>
+    <defName>CM_Yard</defName><label>chickenmancy</label>
+    <description>The surviving catalogues agree that the destruction of the Chickenmancy records was deliberate. The order was signed by every living master of the discipline.\n\nThree psycasts have since been recovered. The search continues at the discretion of the archivist.</description>
+    <background>Chickenmancy/Yard</background><altBackground>Chickenmancy/Yard</altBackground>
+    <tab>Psycast Studio</tab><tooltip>Manifest a flock and ruffle its feathers.</tooltip>
+  </VanillaPsycastsExpanded.PsycasterPathDef>
+  <FleshTypeDef>
+    <defName>CM_Echo</defName><label>psychic echo</label><isOrganic>false</isOrganic>
+    <corpseCategory>CorpsesMechanoid</corpseCategory><damageEffecter>Damage_HitMechanoid</damageEffecter>
+  </FleshTypeDef>
+  <ThinkTreeDef><defName>CM_Instinct</defName><thinkRoot Class="ThinkNode_Priority"><subNodes><li Class="Chickenmancy.Instinct" /></subNodes></thinkRoot></ThinkTreeDef>
+  <ThinkTreeDef><defName>CM_Quiet</defName><thinkRoot Class="ThinkNode_Priority" /></ThinkTreeDef>
+  <JobDef><defName>CM_Scratch</defName><driverClass>Chickenmancy.Forage</driverClass><reportString>watching the yard.</reportString>
+  <collideWithPawns>true</collideWithPawns>
+  <playerInterruptible>false</playerInterruptible><casualInterruptible>false</casualInterruptible><suspendable>false</suspendable></JobDef>
+  <ThingDef ParentName="VPE_ConstructBase">
+    <defName>CM_Hen</defName><label>psychic hen</label><thingClass>Chickenmancy.Hen</thingClass>
+    <description>A brief, fiercely independent thought. It looks for seeds when nobody is watching.</description>
+    <statBases><ComfyTemperatureMin>-250</ComfyTemperatureMin><ComfyTemperatureMax>500</ComfyTemperatureMax><MarketValue>0</MarketValue><MoveSpeed>5.5</MoveSpeed><Mass>1.6</Mass></statBases>
+    <tradeability>None</tradeability><inspectorTabs Inherit="False"><li>ITab_Pawn_Log</li></inspectorTabs><recipes Inherit="False" />
+    <race>
+      <thinkTreeMain>CM_Instinct</thinkTreeMain><thinkTreeConstant>CM_Quiet</thinkTreeConstant><body>VPE_MetalConstructBody</body>
+      <fleshType>CM_Echo</fleshType><disableAreaControl>true</disableAreaControl><foodType>None</foodType>
+      <baseBodySize>0.35</baseBodySize><baseHealthScale>1</baseHealthScale><giveNonToolUserBeatFireVerb>false</giveNonToolUserBeatFireVerb>
+      <bloodDef>VPE_Filth_Metal</bloodDef><lifeStageAges><li><def>AnimalAdult</def><minAge>0</minAge></li></lifeStageAges>
+    </race>
+  </ThingDef>
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>CM_Hen</defName><label>psychic hen</label><race>CM_Hen</race><combatPower>13</combatPower>
+    <!-- Job observers may ask for CurrentEffectiveVerb before pathing. Pecks are scripted by Forage. -->
+    <canMeleeAttack>false</canMeleeAttack>
+    <canArriveManhunter>false</canArriveManhunter><canOpenDoors>false</canOpenDoors><collidesWithPawns>true</collidesWithPawns>
+    <lifeStages><li><bodyGraphicData><texPath>Chickenmancy/Boom</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>1</drawSize></bodyGraphicData></li></lifeStages>
+  </PawnKindDef>
+  <VEF.Abilities.AbilityDef>
+    <defName>CM_Boom</defName><label>Boom Chicka Licka</label>
+    <description>Call up to five psychic hens for 40 seconds. Cast again to send them rushing at nearby enemies. On contact, each hen goes off in a glorious burst of feathers. Right-click to dismiss.</description>
+    <iconPath>Chickenmancy/Boom</iconPath>
+    <abilityClass>Chickenmancy.Boom</abilityClass><gizmoClass>Chickenmancy.FlockCommand</gizmoClass>
+    <castTime>26</castTime><range>18</range><cooldownTime>180</cooldownTime><drawAimPie>false</drawAimPie>
+    <targetMode>Location</targetMode><showUndrafted>true</showUndrafted><requireLineOfSight>true</requireLineOfSight><isPositive>true</isPositive>
+    <targetingParameters><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetHumans>false</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>true</canTargetLocations><canTargetItems>false</canTargetItems></targetingParameters>
+    <modExtensions><li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+      <path>CM_Yard</path><level>1</level><order>0</order><showCastBubble>false</showCastBubble><psychic>false</psychic><psyfocusCost>0.02</psyfocusCost><entropyGain>7</entropyGain>
+      
+    </li></modExtensions>
+  </VEF.Abilities.AbilityDef>
+  <ShaderDef><defName>CM_HenInk</defName><shaderProgram>
+    <vertexShaderFileName>Yard.vert.glsl</vertexShaderFileName><fragmentShaderFileName>HenInk.frag.glsl</fragmentShaderFileName>
+    <useTexture>false</useTexture><flipTextureST>false</flipTextureST><transparent>true</transparent>
+    <depthTest>true</depthTest><depthWrite>false</depthWrite><cullMode>None</cullMode><blendMode>Alpha</blendMode><renderQueue>3104</renderQueue>
+  </shaderProgram></ShaderDef>
+  <ShaderDef><defName>CM_Daybreak</defName><shaderProgram>
+    <vertexShaderFileName>Yard.vert.glsl</vertexShaderFileName><fragmentShaderFileName>Daybreak.frag.glsl</fragmentShaderFileName>
+    <useTexture>false</useTexture><flipTextureST>false</flipTextureST><transparent>true</transparent>
+    <depthTest>true</depthTest><depthWrite>false</depthWrite><cullMode>None</cullMode><blendMode>Alpha</blendMode><renderQueue>3105</renderQueue>
+  </shaderProgram></ShaderDef>
+  <ShaderDef><defName>CM_Pinion</defName><shaderProgram>
+    <vertexShaderFileName>Yard.vert.glsl</vertexShaderFileName><fragmentShaderFileName>Pinion.frag.glsl</fragmentShaderFileName>
+    <useTexture>false</useTexture><flipTextureST>false</flipTextureST><transparent>true</transparent>
+    <depthTest>true</depthTest><depthWrite>false</depthWrite><cullMode>None</cullMode><blendMode>Alpha</blendMode><renderQueue>3103</renderQueue>
+  </shaderProgram></ShaderDef>
+  <VEF.Abilities.AbilityDef>
+    <defName>CM_ShellShock</defName><label>Shell Shock</label>
+    <description>Place a great hen on clear ground under open sky for up to 40 seconds. She lobs 3–8 eggs at exposed enemies within 24 cells, even over walls. She waits between targets. Sticky ground slows anyone crossing it. Right-click to dismiss.</description>
+    <iconPath>Chickenmancy/Clutch</iconPath>
+    <abilityClass>Chickenmancy.ShellShock</abilityClass><gizmoClass>Chickenmancy.FlockCommand</gizmoClass>
+    <castTime>32</castTime><range>24</range><cooldownTime>660</cooldownTime><drawAimPie>false</drawAimPie>
+    <targetMode>Location</targetMode><showUndrafted>true</showUndrafted><requireLineOfSight>false</requireLineOfSight><isPositive>false</isPositive>
+    <targetingParameters><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetHumans>false</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>true</canTargetLocations><canTargetItems>false</canTargetItems></targetingParameters>
+    <modExtensions><li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+      <path>CM_Yard</path><level>2</level><order>0</order><showCastBubble>false</showCastBubble><psychic>false</psychic><psyfocusCost>0.05</psyfocusCost><entropyGain>18</entropyGain>
+      <prerequisites><li>CM_Boom</li></prerequisites>
+    </li></modExtensions>
+  </VEF.Abilities.AbilityDef>
+  <ShaderDef><defName>CM_Porcelain</defName><shaderProgram>
+    <vertexShaderFileName>Yard.vert.glsl</vertexShaderFileName><fragmentShaderFileName>Porcelain.frag.glsl</fragmentShaderFileName>
+    <useTexture>false</useTexture><flipTextureST>false</flipTextureST><transparent>true</transparent>
+    <depthTest>true</depthTest><depthWrite>false</depthWrite><cullMode>None</cullMode><blendMode>Alpha</blendMode><renderQueue>3107</renderQueue>
+  </shaderProgram></ShaderDef>
+  <ShaderDef><defName>CM_Albumen</defName><shaderProgram>
+    <vertexShaderFileName>Yard.vert.glsl</vertexShaderFileName><fragmentShaderFileName>Albumen.frag.glsl</fragmentShaderFileName>
+    <useTexture>false</useTexture><flipTextureST>false</flipTextureST><transparent>true</transparent>
+    <depthTest>true</depthTest><depthWrite>false</depthWrite><cullMode>None</cullMode><blendMode>Alpha</blendMode><renderQueue>2990</renderQueue>
+  </shaderProgram></ShaderDef>
+  <HediffDef>
+    <defName>CM_Eggbound</defName><label>sticky egg</label>
+    <description>Sticky egg clings to the feet, slowing movement.</description>
+    <hediffClass>HediffWithComps</hediffClass><isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15</disappearsAfterTicks></li></comps>
+    <stages><li><statFactors><MoveSpeed>0.55</MoveSpeed></statFactors></li></stages>
+  </HediffDef>
+  <ShaderDef><defName>CM_Transfer</defName><shaderProgram>
+    <vertexShaderFileName>Yard.vert.glsl</vertexShaderFileName><fragmentShaderFileName>Transfer.frag.glsl</fragmentShaderFileName>
+    <useTexture>false</useTexture><flipTextureST>false</flipTextureST><transparent>true</transparent>
+    <depthTest>true</depthTest><depthWrite>false</depthWrite><cullMode>None</cullMode><blendMode>Alpha</blendMode><renderQueue>3102</renderQueue>
+  </shaderProgram></ShaderDef>
+  <HediffDef>
+    <defName>CM_Smeared</defName><label>coated in egg</label>
+    <description>Sticky albumen and yolk cling to the body. Fine handling is a little harder until the coating wears off.</description>
+    <hediffClass>Chickenmancy.Smear</hediffClass><isBad>true</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>1080</disappearsAfterTicks></li></comps>
+    <stages><li><capMods><li><capacity>Manipulation</capacity><postFactor>0.93</postFactor></li></capMods></li></stages>
+  </HediffDef>
+  <VEF.Abilities.AbilityDef>
+    <defName>CM_Gatling</defName><label>Gatling Hen</label>
+    <description>Place 2–5 hens in sight for up to 40 seconds. Each carries about five seconds of rapid fire and saves her eggs until an enemy is in sight within 17 cells. Hits briefly spoil aim. Right-click to dismiss.</description>
+    <iconPath>Chickenmancy/Whorl</iconPath>
+    <abilityClass>Chickenmancy.Gatling</abilityClass><gizmoClass>Chickenmancy.FlockCommand</gizmoClass>
+    <castTime>25</castTime><range>16</range><cooldownTime>360</cooldownTime><drawAimPie>false</drawAimPie>
+    <targetMode>Location</targetMode><showUndrafted>true</showUndrafted><requireLineOfSight>true</requireLineOfSight><isPositive>true</isPositive>
+    <targetingParameters><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetHumans>false</canTargetHumans><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>true</canTargetLocations><canTargetItems>false</canTargetItems></targetingParameters>
+    <modExtensions><li Class="VanillaPsycastsExpanded.AbilityExtension_Psycast">
+      <path>CM_Yard</path><level>2</level><order>1</order><showCastBubble>false</showCastBubble><psychic>false</psychic><psyfocusCost>0.04</psyfocusCost><entropyGain>14</entropyGain>
+      <prerequisites><li>CM_Boom</li></prerequisites>
+    </li></modExtensions>
+  </VEF.Abilities.AbilityDef>
+  <ShaderDef><defName>CM_Spindle</defName><shaderProgram>
+    <vertexShaderFileName>Yard.vert.glsl</vertexShaderFileName><fragmentShaderFileName>Spindle.frag.glsl</fragmentShaderFileName>
+    <useTexture>false</useTexture><flipTextureST>false</flipTextureST><transparent>true</transparent>
+    <depthTest>true</depthTest><depthWrite>false</depthWrite><cullMode>None</cullMode><blendMode>Alpha</blendMode><renderQueue>3102</renderQueue>
+  </shaderProgram></ShaderDef>
+  <HediffDef>
+    <defName>CM_Blink</defName><label>blinking away yolk</label><hediffClass>Chickenmancy.Blink</hediffClass><isBad>true</isBad>
+    <description>A flurry of broken eggs makes it hard to keep a steady eye on the target.</description>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>66</disappearsAfterTicks></li></comps>
+    <stages><li><statFactors><AimingDelayFactor>1.18</AimingDelayFactor></statFactors></li></stages>
+  </HediffDef>
+</Defs>
